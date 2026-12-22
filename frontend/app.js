@@ -25,6 +25,7 @@ const dashboardSection = document.getElementById("dashboard-section");
 
 // Sinflar ro'yxati
 let classes = [];
+let currentStudentProfile = null;
 
 // Sinflarni backenddan olish
 async function loadClasses() {
@@ -76,6 +77,7 @@ async function loadStudentProfile(userId) {
   if (error) {
     throw new Error("O‘quvchi profilini olishda xatolik: " + error.message);
   }
+  currentStudentProfile = profile;
 
   if (profile.role !== "student") {
     throw new Error("Bu kabinet faqat o‘quvchilar uchun.");
@@ -197,16 +199,80 @@ backToDashboard.addEventListener("click", () => {
 });
 
 // Chorak tanlash
+
+/* ===== SUPABASE'DAN MAVZULARNI YUKLASH ===== */
+
+async function loadTopics() {
+  topicsContainer.replaceChildren();
+
+  const loading = document.createElement("p");
+  loading.textContent = "Mavzular yuklanmoqda...";
+  topicsContainer.appendChild(loading);
+
+  // Tanlangan fanning ID sini olish
+  const { data: subject, error: subjectError } = await supabaseClient
+    .from("subjects")
+    .select("id")
+    .eq("name", currentSubject)
+    .single();
+
+  if (subjectError) {
+    throw new Error("Fan ma'lumotini olishda xatolik: " + subjectError.message);
+  }
+
+  // O'quvchining sinfi, fan va choragiga mos mavzular
+  const { data: topics, error: topicsError } = await supabaseClient
+    .from("topics")
+    .select("id, title, description, sort_order")
+    .eq("class_id", currentStudentProfile.class_id)
+    .eq("subject_id", subject.id)
+    .eq("quarter", currentQuarter)
+    .order("sort_order", { ascending: true });
+
+  if (topicsError) {
+    throw new Error("Mavzularni yuklashda xatolik: " + topicsError.message);
+  }
+
+  topicsContainer.replaceChildren();
+
+  if (!topics || topics.length === 0) {
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "dashboard-card";
+    emptyMessage.textContent = "Bu chorak uchun hali mavzular kiritilmagan.";
+    topicsContainer.appendChild(emptyMessage);
+    return;
+  }
+
+  // Mavzularni ekranga chiqarish
+  topics.forEach((topic, index) => {
+    const card = document.createElement("div");
+    card.className = "dashboard-card";
+
+    const title = document.createElement("h3");
+    title.textContent = `${index + 1}. ${topic.title}`;
+    card.appendChild(title);
+
+    if (topic.description) {
+      const description = document.createElement("p");
+      description.textContent = topic.description;
+      card.appendChild(description);
+    }
+
+    topicsContainer.appendChild(card);
+  });
+}
+
+// Chorak tanlash
 document.querySelectorAll(".quarter-button").forEach((button) => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click", async () => {
     currentQuarter = Number(button.dataset.quarter);
 
-    topicsContainer.innerHTML = `
-      <div class="dashboard-card">
-        <h3>${currentQuarter}-chorak tanlandi</h3>
-        <p>${currentSubject} fanidan mavzular tez orada yuklanadi.</p>
-      </div>
-    `;
+    try {
+      await loadTopics();
+    } catch (error) {
+      console.error(error);
+      topicsContainer.textContent = error.message;
+    }
   });
 });
 
