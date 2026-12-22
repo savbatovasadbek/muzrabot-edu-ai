@@ -119,3 +119,84 @@ button:active {
 [hidden] {
   display: none !important;
 }
+
+/* ===== YANGI YIL BAYRAMONA DIZAYNI ===== */
+
+body {
+  background: radial-gradient(
+      circle at 10% 10%,
+      rgba(255, 255, 255, 0.9),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(219, 234, 254, 0.8),
+      transparent 25%
+    ),
+    linear-gradient(160deg, #edf3ff, #f8faff, #e8efff);
+}
+
+/* Bayramona yuqori qism */
+.app-header {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 120, 0.35);
+
+  background: radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 255, 255, 0.16),
+      transparent 20%
+    ),
+    linear-gradient(135deg, #071a3d, #173d75, #09234c);
+}
+
+/* Oltin bayram chiroqlari */
+.app-header::before {
+  content: "✨  🎄  ✨  ⭐  ✨  🎄  ✨";
+  display: block;
+  color: #ffd978;
+  font-size: 17px;
+  letter-spacing: 5px;
+  margin-bottom: 13px;
+}
+
+/* Qor parchalari */
+.app-header::after {
+  content: "❄     ✦       ❄       ✧";
+  position: absolute;
+  top: 18px;
+  right: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 19px;
+  pointer-events: none;
+}
+
+/* Oltin rangli kartochka chizig'i */
+.dashboard-card {
+  border-top: 3px solid #e5bd61;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:active {
+  transform: scale(0.98);
+}
+
+/* Bayramona sarlavhalar */
+main h2 {
+  color: #173d75;
+}
+
+main h3 {
+  color: #193c70;
+}
+
+/* Telefon ekraniga moslash */
+@media (max-width: 380px) {
+  .app-container {
+    padding: 12px;
+  }
+
+  .app-header h1 {
+    font-size: 20px;
+  }
+}
