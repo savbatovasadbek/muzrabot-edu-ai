@@ -200,3 +200,62 @@ main h3 {
     font-size: 20px;
   }
 }
+
+/* FAN TUGMALARI */
+
+.subject-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 18px;
+  margin-bottom: 12px;
+  background: white;
+  color: #173d75;
+  border: 1px solid #e5bd61;
+  border-radius: 16px;
+}
+
+.subject-card span:first-child {
+  font-size: 30px;
+}
+
+.subject-card span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.subject-card strong {
+  font-size: 16px;
+}
+
+.subject-card small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+#subject-section {
+  margin-top: 20px;
+}
+
+#backToDashboard {
+  width: auto;
+  padding: 11px 18px;
+  margin-bottom: 20px;
+}
+
+#quarter-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.quarter-button {
+  background: #173d75;
+  color: white;
+  border: 1px solid #e5bd61;
+}

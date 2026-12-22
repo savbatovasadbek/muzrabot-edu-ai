@@ -57,15 +57,23 @@
 
           <h3>Fanlar</h3>
 
-          <div class="dashboard-card">
-            <h3>📐 Matematika</h3>
-            <p>Matematika testlari</p>
-          </div>
+          <button class="subject-card" type="button" data-subject="Matematika">
+            <span>📐</span>
+            <span>
+              <strong>Matematika</strong>
+              <small>Matematika testlari va mavzulari</small>
+            </span>
+            <span>›</span>
+          </button>
 
-          <div class="dashboard-card">
-            <h3>🇬🇧 Ingliz tili</h3>
-            <p>Ingliz tili testlari</p>
-          </div>
+          <button class="subject-card" type="button" data-subject="Ingliz tili">
+            <span>🇬🇧</span>
+            <span>
+              <strong>Ingliz tili</strong>
+              <small>Grammar, Vocabulary va Reading</small>
+            </span>
+            <span>›</span>
+          </button>
 
           <h3>O‘quvchi bo‘limlari</h3>
 
@@ -73,6 +81,23 @@
           <div class="dashboard-card">❌ Mening xatolarim</div>
           <div class="dashboard-card">🏅 Yutuqlarim</div>
           <div class="dashboard-card">📊 Mening natijalarim</div>
+        </section>
+
+        <section id="subject-section" hidden>
+          <button id="backToDashboard" type="button">← Orqaga</button>
+
+          <h2 id="selectedSubject">Fan nomi</h2>
+
+          <p>O‘zingizga kerakli chorakni tanlang:</p>
+
+          <div id="quarter-list">
+            <button class="quarter-button" data-quarter="1">1-chorak</button>
+            <button class="quarter-button" data-quarter="2">2-chorak</button>
+            <button class="quarter-button" data-quarter="3">3-chorak</button>
+            <button class="quarter-button" data-quarter="4">4-chorak</button>
+          </div>
+
+          <div id="topics-container"></div>
         </section>
       </main>
     </div>

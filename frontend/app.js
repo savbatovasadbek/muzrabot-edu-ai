@@ -166,3 +166,46 @@ form.addEventListener("submit", async (event) => {
 
 // Dasturni ishga tushirish
 initializeApp();
+
+/* ===== FANLAR VA CHORAKLAR ===== */
+
+const subjectSection = document.getElementById("subject-section");
+const backToDashboard = document.getElementById("backToDashboard");
+const selectedSubject = document.getElementById("selectedSubject");
+const topicsContainer = document.getElementById("topics-container");
+
+let currentSubject = null;
+let currentQuarter = null;
+
+// Fan tanlash
+document.querySelectorAll(".subject-card").forEach((button) => {
+  button.addEventListener("click", () => {
+    currentSubject = button.dataset.subject;
+
+    selectedSubject.textContent = currentSubject;
+    topicsContainer.innerHTML = "";
+
+    dashboardSection.hidden = true;
+    subjectSection.hidden = false;
+  });
+});
+
+// Kabinetga qaytish
+backToDashboard.addEventListener("click", () => {
+  subjectSection.hidden = true;
+  dashboardSection.hidden = false;
+});
+
+// Chorak tanlash
+document.querySelectorAll(".quarter-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    currentQuarter = Number(button.dataset.quarter);
+
+    topicsContainer.innerHTML = `
+      <div class="dashboard-card">
+        <h3>${currentQuarter}-chorak tanlandi</h3>
+        <p>${currentSubject} fanidan mavzular tez orada yuklanadi.</p>
+      </div>
+    `;
+  });
+});
