@@ -259,3 +259,184 @@ main h3 {
   color: white;
   border: 1px solid #e5bd61;
 }
+
+/* =====================================
+   MUZRABOT EDU AI — CHRISTMAS EDITION
+   ===================================== */
+
+/* Bayramona fon */
+body {
+  background: radial-gradient(
+      ellipse at 10% 5%,
+      rgba(255, 255, 255, 0.95),
+      transparent 35%
+    ),
+    linear-gradient(145deg, #eaf2ff, #f8faff, #e4edff);
+}
+
+/* Kirish qismi — archa chiroqlari */
+.app-header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 255, 255, 0.14),
+      transparent 22%
+    ),
+    linear-gradient(135deg, #061735, #123b70, #071b3d);
+  border: 1px solid rgba(255, 215, 130, 0.65);
+  box-shadow: 0 12px 30px rgba(7, 27, 61, 0.22);
+}
+
+/* Osilgan archa chiroqlari */
+.app-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 38px;
+  background: radial-gradient(circle, #fff4b0 0 3px, transparent 4px) 0 12px /
+      42px 28px repeat-x,
+    radial-gradient(circle, #ffcc55 0 3px, transparent 4px) 21px 19px / 42px
+      28px repeat-x;
+  border-top: 2px solid rgba(255, 255, 255, 0.35);
+  filter: drop-shadow(0 0 5px #ffd66e);
+  animation: lightsGlow 2s ease-in-out infinite alternate;
+}
+
+/* Archa va bayram yulduzlari */
+.app-header::after {
+  content: "🎄  ✨  ⭐";
+  position: absolute;
+  z-index: -1;
+  right: 12px;
+  bottom: 12px;
+  font-size: 22px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@keyframes lightsGlow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Kirish kartochkasi */
+#registration-section {
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(224, 184, 91, 0.55);
+  box-shadow: 0 10px 28px rgba(30, 58, 138, 0.09);
+}
+
+/* Kabinet — xira bayramona ko'rinish */
+#dashboard-section {
+  position: relative;
+  isolation: isolate;
+}
+
+#dashboard-section::before {
+  content: "✦     ❄       ✨       ❄      ✦";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  color: #c5a45d;
+  opacity: 0.22;
+  font-size: 23px;
+  pointer-events: none;
+}
+
+#dashboard-section .dashboard-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(220, 190, 120, 0.38);
+  box-shadow: 0 5px 18px rgba(30, 58, 138, 0.07);
+}
+
+/* O'quvchi ismi va Qorbobo qalpog'i */
+#studentName {
+  position: relative;
+  display: inline-block;
+  margin-top: 15px;
+  padding-left: 27px;
+}
+
+/* Qizil qalpoq */
+#studentName::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -13px;
+  width: 24px;
+  height: 23px;
+  background: linear-gradient(145deg, #ff5555, #c90025);
+  clip-path: polygon(0 100%, 100% 100%, 76% 0);
+  transform: rotate(-23deg);
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Qalpoqning oq mo'ynali cheti va uchi */
+#studentName::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 7px;
+  width: 26px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 18px -20px 0 -1px #fff;
+  transform: rotate(-22deg);
+}
+
+/* Qor parchalari */
+.snowflake {
+  position: fixed;
+  top: -30px;
+  z-index: 9999;
+  color: white;
+  opacity: 0.8;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 0 5px rgba(100, 150, 220, 0.5);
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(35px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-20px, 105vh, 0) rotate(360deg);
+  }
+}
+
+/* Kabinetda qor mayinroq ko'rinsin */
+#dashboard-section ~ .snowflake {
+  opacity: 0.55;
+}
+
+/* Telefonlarda bezaklar moslashadi */
+@media (max-width: 380px) {
+  .app-header::after {
+    font-size: 17px;
+  }
+
+  #registration-section {
+    padding: 16px;
+  }
+}

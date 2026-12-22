@@ -209,3 +209,32 @@ document.querySelectorAll(".quarter-button").forEach((button) => {
     `;
   });
 });
+
+/* ===== DOIMIY QOR YOG'ISH EFFEKTI ===== */
+
+function createSnowfall() {
+  // Qorlar takroran yaratilishining oldini olish
+  if (document.querySelector(".snowflake")) return;
+
+  const snowSymbols = ["❄", "❅", "❆", "·"];
+
+  const snowCount = window.innerWidth < 600 ? 22 : 35;
+
+  for (let i = 0; i < snowCount; i++) {
+    const snow = document.createElement("span");
+
+    snow.className = "snowflake";
+    snow.textContent =
+      snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = 10 + Math.random() * 15 + "px";
+    snow.style.animationDuration = 9 + Math.random() * 12 + "s";
+    snow.style.animationDelay = -Math.random() * 20 + "s";
+    snow.style.opacity = (0.35 + Math.random() * 0.5).toString();
+
+    document.body.appendChild(snow);
+  }
+}
+
+createSnowfall();
