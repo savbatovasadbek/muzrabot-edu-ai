@@ -1,6 +1,6 @@
 const API_URL = "https://muzrabot-edu-ai-backend.onrender.com";
 
-// Supabase Project URL va Publishable/anon kalitini kiriting
+// Supabase ma'lumotlari
 const SUPABASE_URL = "https://cxfdffdlhtikaxpejgvk.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_hx_cvUZirdLAGk8HSAs8wQ_Zwmgkkyl";
 
@@ -14,29 +14,90 @@ const telegram = window.Telegram.WebApp;
 telegram.ready();
 telegram.expand();
 
+// HTML elementlari
 const form = document.getElementById("registerForm");
 const classSelect = document.getElementById("classId");
 const message = document.getElementById("message");
 const button = document.getElementById("registerButton");
 
+const registrationSection = document.getElementById("registration-section");
+const dashboardSection = document.getElementById("dashboard-section");
+
+// Sinflar ro'yxati
+let classes = [];
+
 // Sinflarni backenddan olish
 async function loadClasses() {
+  const response = await fetch(`${API_URL}/api/classes`);
+
+  if (!response.ok) {
+    throw new Error("Sinflarni olish imkoni bo'lmadi.");
+  }
+
+  const result = await response.json();
+  classes = result.classes || [];
+
+  classSelect.innerHTML = '<option value="">Sinfingizni tanlang</option>';
+
+  classes.forEach((item) => {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.name;
+    classSelect.appendChild(option);
+  });
+}
+
+// Shaxsiy kabinetni ko'rsatish
+function showDashboard(profile) {
+  const studentClass = classes.find((item) => item.id === profile.class_id);
+
+  document.getElementById("studentName").textContent =
+    profile.full_name || "O‘quvchi";
+
+  document.getElementById("studentClass").textContent = studentClass
+    ? `Sinf: ${studentClass.name}`
+    : "Sinf aniqlanmadi";
+
+  document.getElementById("studentXP").textContent = "0";
+  document.getElementById("studentLevel").textContent = "Boshlovchi";
+
+  registrationSection.hidden = true;
+  dashboardSection.hidden = false;
+}
+
+// Supabase bazasidan o'quvchi profilini olish
+async function loadStudentProfile(userId) {
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("full_name, class_id, role")
+    .eq("id", userId)
+    .single();
+
+  if (error) {
+    throw new Error("O‘quvchi profilini olishda xatolik: " + error.message);
+  }
+
+  if (profile.role !== "student") {
+    throw new Error("Bu kabinet faqat o‘quvchilar uchun.");
+  }
+
+  showDashboard(profile);
+}
+
+// Sahifa ochilganda
+async function initializeApp() {
   try {
-    const response = await fetch(`${API_URL}/api/classes`);
+    await loadClasses();
 
-    if (!response.ok) {
-      throw new Error("Sinflarni olish imkoni bo'lmadi");
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      await loadStudentProfile(data.session.user.id);
     }
-
-    const result = await response.json();
-
-    result.classes.forEach((item) => {
-      const option = document.createElement("option");
-      option.value = item.id;
-      option.textContent = item.name;
-      classSelect.appendChild(option);
-    });
   } catch (error) {
+    console.error(error);
     message.textContent = error.message;
   }
 }
@@ -47,7 +108,7 @@ form.addEventListener("submit", async (event) => {
 
   if (!telegram.initData) {
     message.textContent =
-      "Ro'yxatdan o'tish uchun bot ichidagi Mini App'ni oching.";
+      "Ro‘yxatdan o‘tish uchun bot ichidagi Mini App'ni oching.";
     return;
   }
 
@@ -55,7 +116,7 @@ form.addEventListener("submit", async (event) => {
   const classId = classSelect.value;
 
   if (!fullName || !classId) {
-    message.textContent = "Barcha maydonlarni to'ldiring.";
+    message.textContent = "Barcha maydonlarni to‘ldiring.";
     return;
   }
 
@@ -78,10 +139,9 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.error || "Ro'yxatdan o'tishda xatolik");
+      throw new Error(result.error || "Ro‘yxatdan o‘tishda xatolik.");
     }
 
-    // Supabase sessiyasini ochish
     const { data, error } = await supabaseClient.auth.verifyOtp({
       token_hash: result.token_hash,
       type: "magiclink",
@@ -89,15 +149,20 @@ form.addEventListener("submit", async (event) => {
 
     if (error) throw error;
 
-    message.textContent = "Muvaffaqiyatli ro'yxatdan o'tdingiz!";
+    if (!data.user) {
+      throw new Error("O‘quvchi sessiyasi yaratilmadi.");
+    }
 
-    // Keyingi bosqichda asosiy kabinetga o'tkazamiz
-    console.log("O'quvchi sessiyasi yaratildi:", data.user?.id);
+    message.textContent = "Muvaffaqiyatli! Kabinet ochilmoqda...";
+
+    await loadStudentProfile(data.user.id);
   } catch (error) {
+    console.error(error);
     message.textContent = error.message;
   } finally {
     button.disabled = false;
   }
 });
 
-loadClasses();
+// Dasturni ishga tushirish
+initializeApp();
