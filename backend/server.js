@@ -110,6 +110,84 @@ app.get("/api/classes", async (req, res) => {
   res.json({ classes: data });
 });
 
+// Mavzular ro'yxatini olish
+app.get("/api/topics", async (req, res) => {
+  try {
+    const { classId, subjectName, quarter } = req.query;
+
+    if (!classId || !subjectName || !quarter) {
+      return res.status(400).json({
+        error: "Sinf, fan va chorak ko'rsatilishi shart.",
+      });
+    }
+
+    const quarterNumber = Number(quarter);
+
+    if (
+      !Number.isInteger(quarterNumber) ||
+      quarterNumber < 1 ||
+      quarterNumber > 4
+    ) {
+      return res.status(400).json({
+        error: "Chorak noto'g'ri ko'rsatilgan.",
+      });
+    }
+
+    // Sinfni tekshirish
+    const { data: schoolClass, error: classError } = await supabase
+      .from("school_classes")
+      .select("id")
+      .eq("id", classId)
+      .maybeSingle();
+
+    if (classError) throw classError;
+
+    if (!schoolClass) {
+      return res.status(404).json({
+        error: "Sinf topilmadi.",
+      });
+    }
+
+    // Fanni aniqlash
+    const { data: subject, error: subjectError } = await supabase
+      .from("subjects")
+      .select("id")
+      .eq("name", subjectName)
+      .maybeSingle();
+
+    if (subjectError) throw subjectError;
+
+    if (!subject) {
+      return res.status(404).json({
+        error: "Fan topilmadi.",
+      });
+    }
+
+    // Mavzularni olish
+    const { data: topics, error: topicsError } = await supabase
+      .from("topics")
+      .select("id, title, description, sort_order")
+      .eq("class_id", classId)
+      .eq("subject_id", subject.id)
+      .eq("quarter", quarterNumber)
+      .order("sort_order", { ascending: true });
+
+    if (topicsError) throw topicsError;
+
+    res.json({
+      success: true,
+      topics: topics || [],
+      total: topics?.length || 0,
+    });
+  } catch (error) {
+    console.error("Topics API error:", error);
+
+    res.status(500).json({
+      error: "Mavzularni olishda xatolik yuz berdi.",
+    });
+  }
+});
+
 // Telegram orqali ro'yxatdan o'tish
 app.post("/api/register", async (req, res) => {
   try {

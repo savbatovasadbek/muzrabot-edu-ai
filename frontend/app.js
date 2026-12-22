@@ -202,6 +202,8 @@ backToDashboard.addEventListener("click", () => {
 
 /* ===== SUPABASE'DAN MAVZULARNI YUKLASH ===== */
 
+/* ===== BACKEND ORQALI MAVZULARNI YUKLASH ===== */
+
 async function loadTopics() {
   topicsContainer.replaceChildren();
 
@@ -209,57 +211,70 @@ async function loadTopics() {
   loading.textContent = "Mavzular yuklanmoqda...";
   topicsContainer.appendChild(loading);
 
-  // Tanlangan fanning ID sini olish
-  const { data: subject, error: subjectError } = await supabaseClient
-    .from("subjects")
-    .select("id")
-    .eq("name", currentSubject)
-    .single();
-
-  if (subjectError) {
-    throw new Error("Fan ma'lumotini olishda xatolik: " + subjectError.message);
-  }
-
-  // O'quvchining sinfi, fan va choragiga mos mavzular
-  const { data: topics, error: topicsError } = await supabaseClient
-    .from("topics")
-    .select("id, title, description, sort_order")
-    .eq("class_id", currentStudentProfile.class_id)
-    .eq("subject_id", subject.id)
-    .eq("quarter", currentQuarter)
-    .order("sort_order", { ascending: true });
-
-  if (topicsError) {
-    throw new Error("Mavzularni yuklashda xatolik: " + topicsError.message);
-  }
-
-  topicsContainer.replaceChildren();
-
-  if (!topics || topics.length === 0) {
-    const emptyMessage = document.createElement("div");
-    emptyMessage.className = "dashboard-card";
-    emptyMessage.textContent = "Bu chorak uchun hali mavzular kiritilmagan.";
-    topicsContainer.appendChild(emptyMessage);
-    return;
-  }
-
-  // Mavzularni ekranga chiqarish
-  topics.forEach((topic, index) => {
-    const card = document.createElement("div");
-    card.className = "dashboard-card";
-
-    const title = document.createElement("h3");
-    title.textContent = `${index + 1}. ${topic.title}`;
-    card.appendChild(title);
-
-    if (topic.description) {
-      const description = document.createElement("p");
-      description.textContent = topic.description;
-      card.appendChild(description);
+  try {
+    if (!currentStudentProfile?.class_id) {
+      throw new Error("O‘quvchi sinfi aniqlanmadi.");
     }
 
-    topicsContainer.appendChild(card);
-  });
+    const params = new URLSearchParams({
+      classId: currentStudentProfile.class_id,
+      subjectName: currentSubject,
+      quarter: String(currentQuarter),
+    });
+
+    const response = await fetch(`${API_URL}/api/topics?${params.toString()}`);
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Mavzularni yuklashda xatolik.");
+    }
+
+    const topics = result.topics || [];
+
+    topicsContainer.replaceChildren();
+
+    if (topics.length === 0) {
+      const emptyMessage = document.createElement("div");
+      emptyMessage.className = "dashboard-card";
+      emptyMessage.textContent = "Bu chorak uchun hali mavzular kiritilmagan.";
+
+      topicsContainer.appendChild(emptyMessage);
+      return;
+    }
+
+    // Mavzularni ekranga chiqarish
+    topics.forEach((topic, index) => {
+      const card = document.createElement("div");
+      card.className = "dashboard-card";
+      card.dataset.topicId = topic.id;
+
+      const title = document.createElement("h3");
+      title.textContent = `${index + 1}. ${topic.title}`;
+
+      card.appendChild(title);
+
+      if (topic.description) {
+        const description = document.createElement("p");
+        description.textContent = topic.description;
+        card.appendChild(description);
+      }
+
+      topicsContainer.appendChild(card);
+    });
+
+    console.log("Mavzular muvaffaqiyatli yuklandi:", result.total);
+  } catch (error) {
+    console.error(error);
+
+    topicsContainer.replaceChildren();
+
+    const errorMessage = document.createElement("div");
+    errorMessage.className = "dashboard-card";
+    errorMessage.textContent = error.message;
+
+    topicsContainer.appendChild(errorMessage);
+  }
 }
 
 // Chorak tanlash
