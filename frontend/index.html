@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101d36" />
+    <title>MUZRABOT EDU AI</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body>
+    <main class="container">
+      <div class="logo">ME</div>
+
+      <h1>MUZRABOT EDU AI</h1>
+      <p class="subtitle">Bilim sari yangi imkoniyat!</p>
+
+      <section class="panel">
+        <h2>Platformaga xush kelibsiz!</h2>
+        <p>Ro‘yxatdan o‘tish uchun ma’lumotlaringizni kiriting.</p>
+
+        <form id="registerForm">
+          <label for="fullName">Ism va familiya</label>
+          <input
+            id="fullName"
+            type="text"
+            placeholder="Masalan: Ali Valiyev"
+            minlength="3"
+            maxlength="100"
+            required
+          />
+
+          <label for="classId">Sinfingiz</label>
+          <select id="classId" required>
+            <option value="">Sinfni tanlang</option>
+          </select>
+
+          <button id="registerButton" type="submit">Ro‘yxatdan o‘tish</button>
+        </form>
+
+        <p id="message" role="status"></p>
+      </section>
+
+      <footer>© MUZRABOT EDU AI</footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
