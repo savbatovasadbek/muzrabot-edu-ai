@@ -1,7 +1,7 @@
 const API_URL = "http://localhost:3000";
 
 // Supabase Project URL va Publishable/anon kalitini kiriting
-const SUPABASE_URL = "https://cxfdffdlhtikaxpejgvk.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://cxfdffdlhtikaxpejgvk.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_hx_cvUZirdLAGk8HSAs8wQ_Zwmgkkyl";
 
 const supabaseClient = window.supabase.createClient(

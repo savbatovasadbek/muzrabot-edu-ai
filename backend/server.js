@@ -3,8 +3,6 @@ const cors = require("cors");
 const crypto = require("crypto");
 require("dotenv").config();
 
-const express = require("express");
-const crypto = require("crypto");
 const { createClient } = require("@supabase/supabase-js");
 
 const app = express();
@@ -98,7 +96,13 @@ app.get("/api/classes", async (req, res) => {
     .order("name");
 
   if (error) {
-    return res.status(500).json({ error: "Sinflarni olishda xatolik" });
+    console.error("SUPABASE XATOSI:", error);
+
+    return res.status(500).json({
+      error: error.message,
+      details: error.details,
+      hint: error.hint,
+    });
   }
 
   res.json({ classes: data });
