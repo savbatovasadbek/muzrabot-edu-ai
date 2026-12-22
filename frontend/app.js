@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+const API_URL = "https://muzrabot-edu-ai-backend.onrender.com";
 
 // Supabase Project URL va Publishable/anon kalitini kiriting
 const SUPABASE_URL = "https://cxfdffdlhtikaxpejgvk.supabase.co";
